@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------- #
+#                     Fichiers Généraux et OS                      #
+# ---------------------------------------------------------------- #
+.DS_Store             # Fichiers de macOS
+Thumbs.db             # Fichiers de Windows
+
+# ---------------------------------------------------------------- #
+#                           Backend (todolist)                     #
+# ---------------------------------------------------------------- #
+# Dossier des artefacts compilés de Spring Boot/Maven/Gradle
+/todolist/target/
+
+# Dépendances de Maven (si elles étaient dans le dossier du projet, mais elles sont souvent dans .m2 global)
+# Si vous utilisez Gradle, vous devriez ajouter /todolist/.gradle/
+/todolist/pom.xml.tag
+/todolist/pom.xml.releaseBackup
+/todolist/pom.xml.versionsBackup
+/todolist/release.properties
+
+# Fichiers de journalisation (logs)
+*.log
+log/
+temp/
+
+# ---------------------------------------------------------------- #
+#                           Frontend (FrontEnd)                    #
+# ---------------------------------------------------------------- #
+# Dossier des dépendances de Node.js (très lourd et généré)
+/FrontEnd/node_modules
+
+# Dossier de build/compilation d'Angular (ou autres frameworks)
+# Pour Angular, c'est généralement 'dist/'
+# Si vous utilisez React (CRA) c'est 'build/'
+/FrontEnd/dist/
+/FrontEnd/build/
+
+# Fichiers de cache et temporaires de Node/NPM
+/FrontEnd/npm-debug.log*
+/FrontEnd/yarn-error.log*
+/FrontEnd/package-lock.json      # Sauf si vous utilisez NPM, mais souvent ignoré pour de petits projets
+/FrontEnd/.angular/cache/        # Cache d'Angular CLI
+
+# ---------------------------------------------------------------- #
+#                     Fichiers IDE et Environnement                #
+# ---------------------------------------------------------------- #
+# Fichiers de configuration VS Code (si non partagés entre devs)
+# Le .vscode à la racine est souvent ignoré, mais dans les sous-dossiers
+# il contient parfois la configuration de lancement partagée.
+# Pour le garder propre, on ignore les fichiers utilisateur locaux.
+# Vous avez des .vscode dans les deux sous-dossiers, on ignore les caches.
+# /todolist/.vscode/settings.json
+# /FrontEnd/.vscode/settings.json
+# On les garde souvent pour partager la config de l'IDE.
+# MAIS, on ignore les configurations d'exécution personnelles
+*.iml                       # Fichiers d'IntelliJ IDEA
+.idea/                      # Dossier de configuration d'IntelliJ IDEA
+.project
+.settings
+.classpath
+.factorypath
+
+# Fichiers d'environnement
+.env
+.env.*
