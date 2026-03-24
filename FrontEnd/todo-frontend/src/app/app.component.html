@@ -1,0 +1,152 @@
+<main class="page-shell">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Angular + Spring Boot</p>
+      <h1>Console de gestion pour ta Todo List</h1>
+      <p class="hero-text">
+        Cette interface permet de creer des utilisateurs, leur associer des taches
+        et piloter leur avancement directement depuis le backend Spring.
+      </p>
+    </div>
+
+    <div class="hero-card">
+      <p class="hero-card-label">Backend cible</p>
+      <strong>http://localhost:8080/api</strong>
+      <span>Users, todos, creation, modification et suppression</span>
+    </div>
+  </section>
+
+  <section class="status-row" *ngIf="loading || errorMessage || successMessage">
+    <div class="status loading" *ngIf="loading">Chargement des donnees...</div>
+    <div class="status error" *ngIf="errorMessage">{{ errorMessage }}</div>
+    <div class="status success" *ngIf="successMessage">{{ successMessage }}</div>
+  </section>
+
+  <section class="dashboard">
+    <article class="panel form-panel">
+      <div class="panel-header">
+        <div>
+          <p class="panel-kicker">Utilisateurs</p>
+          <h2>{{ editingUserId === null ? 'Creer un utilisateur' : 'Modifier un utilisateur' }}</h2>
+        </div>
+        <button class="ghost-button" type="button" (click)="resetUserForm()">Reinitialiser</button>
+      </div>
+
+      <form class="form-grid" (ngSubmit)="submitUser()">
+        <label>
+          <span>Nom utilisateur</span>
+          <input type="text" name="username" [(ngModel)]="userForm.username" placeholder="Ex: brahim">
+        </label>
+
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" [(ngModel)]="userForm.email" placeholder="Ex: brahim@email.com">
+        </label>
+
+        <button class="primary-button" type="submit">
+          {{ editingUserId === null ? 'Ajouter l utilisateur' : 'Enregistrer les changements' }}
+        </button>
+      </form>
+    </article>
+
+    <article class="panel form-panel">
+      <div class="panel-header">
+        <div>
+          <p class="panel-kicker">Todos</p>
+          <h2>{{ editingTodoId === null ? 'Creer une tache' : 'Modifier une tache' }}</h2>
+        </div>
+        <button class="ghost-button" type="button" (click)="resetTodoForm()">Reinitialiser</button>
+      </div>
+
+      <form class="form-grid" (ngSubmit)="submitTodo()">
+        <label>
+          <span>Titre</span>
+          <input type="text" name="title" [(ngModel)]="todoForm.title" placeholder="Ex: Faire la page d accueil">
+        </label>
+
+        <label>
+          <span>Utilisateur associe</span>
+          <select name="userId" [(ngModel)]="todoForm.userId">
+            <option [ngValue]="null">Choisir un utilisateur</option>
+            <option *ngFor="let user of users" [ngValue]="user.id">
+              {{ user.username }} - {{ user.email }}
+            </option>
+          </select>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" name="completed" [(ngModel)]="todoForm.completed">
+          <span>Tache deja terminee</span>
+        </label>
+
+        <button class="primary-button" type="submit">
+          {{ editingTodoId === null ? 'Ajouter la tache' : 'Enregistrer les changements' }}
+        </button>
+      </form>
+    </article>
+  </section>
+
+  <section class="dashboard">
+    <article class="panel list-panel">
+      <div class="panel-header">
+        <div>
+          <p class="panel-kicker">Base utilisateurs</p>
+          <h2>{{ users.length }} utilisateur(s)</h2>
+        </div>
+        <button class="ghost-button" type="button" (click)="refreshData()">Actualiser</button>
+      </div>
+
+      <div class="empty-state" *ngIf="!users.length">
+        Aucun utilisateur pour le moment.
+      </div>
+
+      <div class="stack" *ngIf="users.length">
+        <div class="list-card" *ngFor="let user of users">
+          <div>
+            <strong>{{ user.username }}</strong>
+            <p>{{ user.email }}</p>
+          </div>
+          <div class="actions">
+            <button class="ghost-button" type="button" (click)="editUser(user)">Modifier</button>
+            <button class="danger-button" type="button" (click)="deleteUser(user.id)">Supprimer</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel list-panel">
+      <div class="panel-header">
+        <div>
+          <p class="panel-kicker">Base todos</p>
+          <h2>{{ todos.length }} tache(s)</h2>
+        </div>
+        <button class="ghost-button" type="button" (click)="refreshData()">Actualiser</button>
+      </div>
+
+      <div class="empty-state" *ngIf="!todos.length">
+        Aucune tache pour le moment.
+      </div>
+
+      <div class="stack" *ngIf="todos.length">
+        <div class="list-card todo-card" *ngFor="let todo of todos">
+          <div>
+            <div class="todo-heading">
+              <strong>{{ todo.title }}</strong>
+              <span class="badge" [class.done]="todo.completed">
+                {{ todo.completed ? 'Terminee' : 'En cours' }}
+              </span>
+            </div>
+            <p>Utilisateur: {{ todo.user?.username }} ({{ todo.user?.email }})</p>
+          </div>
+          <div class="actions">
+            <button class="ghost-button" type="button" (click)="toggleTodo(todo)">
+              {{ todo.completed ? 'Rouvrir' : 'Terminer' }}
+            </button>
+            <button class="ghost-button" type="button" (click)="editTodo(todo)">Modifier</button>
+            <button class="danger-button" type="button" (click)="deleteTodo(todo.id)">Supprimer</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>

@@ -1,0 +1,39 @@
+:root {
+  --bg: #f4efe6;
+  --panel: rgba(255, 250, 243, 0.86);
+  --panel-strong: #fffaf2;
+  --border: rgba(106, 76, 48, 0.12);
+  --text: #2f2419;
+  --muted: #786552;
+  --accent: #cb6d43;
+  --accent-dark: #8f3e1f;
+  --accent-soft: #f4d7c7;
+  --success: #2e7d5a;
+  --danger: #b94141;
+  --shadow: 0 18px 45px rgba(84, 57, 32, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "DM Sans", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 226, 198, 0.8), transparent 28%),
+    radial-gradient(circle at top right, rgba(224, 205, 168, 0.5), transparent 22%),
+    linear-gradient(180deg, #f8f2e8 0%, #efe3d1 100%);
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
